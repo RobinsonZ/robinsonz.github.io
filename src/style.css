@@ -1,6 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+
+@source "./**/*.{html,js}";
+
+@theme {
+  --font-overpass: Overpass, sans-serif;
+}
 
 @layer base {
   a {
