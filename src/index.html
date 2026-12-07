@@ -12,13 +12,103 @@
     <meta name="author" content="Zachary Robinson" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="stylesheet" href="./style.css" />
-    <!-- Preconnect to Google Fonts for faster loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300..600;1,300..600&display=block"
-      rel="stylesheet"
-    />
+    <!-- Overpass latin variable, weight 300–600, SIL OFL (see /fonts/OFL.txt).
+         These are the same subsets previously loaded from Google Fonts.
+         Declared here, before the gate script, so the built page cannot hoist
+         them below the script the way a linked stylesheet gets inlined. -->
+    <style>
+      @font-face {
+        font-family: "Overpass";
+        font-style: normal;
+        font-weight: 300 600;
+        font-display: block;
+        src: url("/fonts/overpass-latin-wght-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Overpass";
+        font-style: italic;
+        font-weight: 300 600;
+        font-display: block;
+        src: url("/fonts/overpass-latin-wght-italic.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* font-display:block hides glyphs but not underlines or bullets. */
+      html.font-pending {
+        background: #fff;
+      }
+      html.font-pending body {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var revealed = false;
+        function reveal() {
+          if (revealed) return;
+          revealed = true;
+          root.classList.remove("font-pending");
+        }
+        function facesReady() {
+          if (!document.fonts || !document.fonts.check) return false;
+          try {
+            return (
+              document.fonts.check("350 16px Overpass") &&
+              document.fonts.check("600 16px Overpass") &&
+              document.fonts.check("italic 350 16px Overpass")
+            );
+          } catch (e) {
+            return false;
+          }
+        }
+        function arm() {
+          document.fonts.load("16px Overpass");
+          document.fonts.load("600 16px Overpass");
+          document.fonts.load("italic 16px Overpass");
+        }
+        function tryReveal() {
+          if (!facesReady()) return;
+          clearTimeout(timeout);
+          reveal();
+        }
+        root.classList.add("font-pending");
+        var timeout = setTimeout(reveal, 3000);
+        window.addEventListener("pageshow", tryReveal);
+        try {
+          if (!document.fonts || !document.fonts.load) {
+            clearTimeout(timeout);
+            reveal();
+            return;
+          }
+          document.fonts.addEventListener("loadingdone", tryReveal);
+          arm();
+          document.fonts.ready.then(tryReveal).catch(function () {
+            clearTimeout(timeout);
+            reveal();
+          });
+          setTimeout(function () {
+            if (revealed) return;
+            arm();
+            document.fonts.ready.then(tryReveal);
+          }, 0);
+        } catch (e) {
+          clearTimeout(timeout);
+          reveal();
+        }
+      })();
+    </script>
+    <noscript>
+      <style>
+        html.font-pending body {
+          visibility: visible !important;
+        }
+      </style>
+    </noscript>
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -68,8 +158,7 @@
       <p class="mb-4">
         If you'd like to hear more about what I'm working on lately,
         <a href="https://job-boards.greenhouse.io/spacex/jobs/8927257002"
-          >we're hiring.</a
-        >
+          >we're hiring</a>.
       </p>
       <p class="mb-4">
         I completed a BA in Computer Science (with minors in Engineering and
