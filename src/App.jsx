@@ -43,20 +43,21 @@ function NavBar({ path }) {
   );
 }
 
+// One line: email · X · resume. Each piece stays whole if the line wraps.
 function Header() {
   return (
-    <header className="mb-3">
+    <header className="mb-7">
       <p>
+        <span className="whitespace-nowrap">z [at] robinsonz [dot] me</span>
+        <Sep />
         <span className="whitespace-nowrap">
-          z [at] robinsonz [dot] me
-          <Sep />X <a href="https://x.com/zackR154/">@zackR154</a>
+          X <a href="https://x.com/zackR154/">@zackR154</a>
         </span>
-      </p>
-      <p className="mb-4">
-        <a href="https://github.com/RobinsonZ">github</a>
-        <Sep /><a href="/robinsonz-resume.pdf">resume</a>&nbsp;(
-        {__RESUME_SIZE__}
-        &nbsp;pdf)
+        <Sep />
+        <span className="whitespace-nowrap">
+          <a href="/robinsonz-resume.pdf">resume</a>&nbsp;({__RESUME_SIZE__}
+          &nbsp;pdf)
+        </span>
       </p>
     </header>
   );
