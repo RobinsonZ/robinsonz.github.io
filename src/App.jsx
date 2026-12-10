@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import Collection from "./Collection.jsx";
+import Collection, { collectionImages } from "./Collection.jsx";
 import Writing, { Post, posts } from "./Writing.jsx";
 
 // Middot separator. The trailing regular space is part of it, so lines can
@@ -54,7 +54,6 @@ function Header() {
       </p>
       <p className="mb-4">
         <a href="https://github.com/RobinsonZ">github</a>
-        <Sep /><a href="/blog">blog</a>
         <Sep /><a href="/robinsonz-resume.pdf">resume</a>&nbsp;(
         {__RESUME_SIZE__}
         &nbsp;pdf)
@@ -115,7 +114,28 @@ function Footer() {
   );
 }
 
+// Once the page has loaded and the browser is idle, fetch these images in the
+// background so they're cached by the time someone clicks over. Skipped when
+// the visitor has asked to save data or is on a very slow connection.
+function usePreloadImages(urls) {
+  useEffect(() => {
+    const connection = navigator.connection;
+    if (connection?.saveData || /2g/.test(connection?.effectiveType ?? "")) {
+      return;
+    }
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
+    const preload = () =>
+      idle(() => {
+        for (const url of urls) new Image().src = url;
+      });
+    if (document.readyState === "complete") preload();
+    else addEventListener("load", preload, { once: true });
+    return () => removeEventListener("load", preload);
+  }, [urls]);
+}
+
 function Home() {
+  usePreloadImages(collectionImages);
   return (
     <>
       <Header />

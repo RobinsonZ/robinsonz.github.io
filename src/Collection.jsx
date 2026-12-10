@@ -259,6 +259,15 @@ const collectionItems = [
   },
 ];
 
+// Every image the collection shows, for the homepage to preload.
+export const collectionImages = collectionItems.flatMap(({ media }) =>
+  media?.props.covers
+    ? media.props.covers.map((c) => c.src)
+    : media?.props.src
+      ? [media.props.src]
+      : [],
+);
+
 function CollectionItem({ title, by, kind, href, media }) {
   return (
     <li className="mb-8 flex gap-4">
