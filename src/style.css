@@ -1,13 +1,82 @@
 @import "tailwindcss" source(none);
 
-@source "./**/*.{html,js}";
+@source "./**/*.{html,js,jsx}";
 
 @theme {
   --font-overpass: Overpass, sans-serif;
+
+  /* Site colors, swapped for dark mode below. */
+  --color-fg: #222;
+  --color-bg: #fff;
+  --color-muted: oklch(55.1% 0.027 264.364); /* gray-500: links, tags */
 }
 
 @layer base {
-  a {
-    @apply underline text-blue-800 visited:text-purple-900;
+  /* Set on <html> by the script in index.html and the footer switch. */
+  .dark {
+    color-scheme: dark;
+    --color-fg: #e8e8e8;
+    --color-bg: #141414;
+    --color-muted: oklch(70.7% 0.022 261.325); /* gray-400 */
+  }
+
+  /* Links rest in gray and darken to the text color on hover: quickly on the
+     way in, slowly back out once the pointer leaves. .link is for buttons
+     that should look like links. */
+  a,
+  .link {
+    @apply underline text-muted cursor-pointer;
+    text-underline-offset: 0.15em;
+    transition: color 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    a:hover,
+    .link:hover {
+      @apply text-fg;
+      transition-duration: 150ms;
+    }
+  }
+}
+
+/* Posts on /writing/<slug>/, rendered from Markdown. */
+@layer components {
+  .prose {
+    & :where(p, ul, ol, blockquote, pre, figure) {
+      @apply mb-4;
+    }
+    & h2 {
+      @apply text-xl font-semibold mt-10 mb-3;
+    }
+    & :where(ul) {
+      @apply list-disc ml-5;
+    }
+    & :where(ol) {
+      @apply list-decimal ml-5;
+    }
+    & li {
+      @apply mb-1;
+    }
+    & blockquote {
+      @apply border-l-2 border-muted pl-4 italic;
+    }
+    & :where(code) {
+      @apply font-mono text-[0.85em];
+    }
+    & pre {
+      @apply overflow-x-auto p-3 text-sm leading-snug;
+      background: color-mix(in oklab, currentColor 6%, transparent);
+    }
+    & pre code {
+      @apply text-[1em];
+    }
+    & img {
+      @apply max-w-full h-auto;
+    }
+    & figcaption {
+      @apply text-sm text-muted mt-1;
+    }
+    & hr {
+      @apply my-8 border-muted;
+    }
   }
 }
