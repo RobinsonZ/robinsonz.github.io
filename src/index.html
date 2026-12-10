@@ -20,9 +20,10 @@
         font-weight: 300 600;
         font-display: block;
         src: url("/fonts/overpass-latin-wght-normal.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
         font-family: "Overpass";
@@ -30,24 +31,37 @@
         font-weight: 300 600;
         font-display: block;
         src: url("/fonts/overpass-latin-wght-italic.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
       }
       .font-pending body {
         visibility: hidden;
       }
     </style>
     <script>
+      // Dark mode: a saved choice from the footer switch wins, otherwise follow
+      // the system. Runs before paint so the page never flashes the wrong theme.
+      try {
+        const saved = localStorage.getItem("theme");
+        const dark = saved
+          ? saved === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", dark ? "#141414" : "#ffffff");
+      } catch {}
+    </script>
+    <script>
       const d = document.documentElement;
       d.classList.add("font-pending");
       const show = () => d.classList.remove("font-pending");
       Promise.all(
-        [
-          "350 1em Overpass",
-          "600 1em Overpass",
-          "italic 350 1em Overpass",
-        ].map((f) => document.fonts.load(f)),
+        ["350 1em Overpass", "600 1em Overpass", "italic 350 1em Overpass"].map(
+          (f) => document.fonts.load(f),
+        ),
       ).finally(show);
       setTimeout(show, 3000);
     </script>
@@ -66,114 +80,10 @@
       gtag("config", "G-59P4P0W1W8");
     </script>
   </head>
-  <body class="font-overpass font-[350] bg-white text-[#222] leading-relaxed">
-    <main class="max-w-3xl mx-auto px-4 py-6">
-      <header class="mb-3">
-        <h1 class="text-4xl font-semibold mb-2">Zack Robinson</h1>
-        <p>
-          <span class="whitespace-nowrap"
-            >z [at] robinsonz [dot] me&nbsp;&middot;&nbsp; X
-            <a href="https://x.com/zackR154/">@zackR154</a></span
-          >
-        </p>
-        <p class="mb-4">
-          <a href="https://github.com/RobinsonZ">GitHub</a>&nbsp;&middot;&nbsp;
-          <a href="/blog">Blog</a>&nbsp;&middot;&nbsp;
-          <a href="https://linkedin.com/in/robinsonz/">LinkedIn</a
-          >&nbsp;&middot;&nbsp;
-          <a href="/robinsonz-resume.pdf">Resume</a
-          >&nbsp;({{RESUME_SIZE}}&nbsp;pdf)
-        </p>
-      </header>
-      <p class="mb-4">
-        I build software and systems to help people accomplish their goals.
-      </p>
-      <p class="mb-4">
-        Currently, I lead a small team at
-        <a href="https://www.spacex.com/">SpaceX</a> focused on delivering
-        <a href="https://www.starlink.com/">Internet from space</a> to our
-        largest and most complex customers. I've solved a lot of software and
-        systems engineering problems up and down the stack, and in general, I
-        enjoy any opportunity to drop into a new problem space and leave it
-        better than I found it.
-      </p>
-      <p class="mb-4">
-        If you'd like to hear more about what I'm working on lately,
-        <a href="https://job-boards.greenhouse.io/spacex/jobs/8927257002"
-          >we're hiring</a>.
-      </p>
-      <p class="mb-4">
-        I completed a BA in Computer Science (with minors in Engineering and
-        English Literature) at
-        <a href="https://swarthmore.edu">Swarthmore College</a>. During my time
-        there, I was president of the
-        <a href="https://sccs.swarthmore.edu"
-          >Swarthmore College Computer Society</a
-        >. I grew up in Portland, Oregon, and now live in San&nbsp;Francisco.
-      </p>
-      <!-- <h2 class="text-2xl font-semibold mt-8 mb-3">
-        Selected Works
-      </h2> -->
-      <!-- <p class="mb-4 italic">In (roughly) reverse chronological order</p> -->
-      <p class="mb-4">
-        Some career highlights, in reverse chronological order:
-      </p>
-      <ul class="list-outside list-disc ml-4">
-        <li class="mb-4">
-          <a href="https://www.spacex.com/">SpaceX</a>: I lead the Starlink
-          Enterprise Management Platform team at SpaceX. We build the sites,
-          systems, and internal tools to deliver the world's most advanced
-          satellite Internet service to multinational corporations, governments,
-          and other entities with unique needs. I've also contributed to a
-          variety of projects on the Starlink app and website and made
-          improvements to our customer-facing AI tooling.
-        </li>
-        <li class="mb-4">
-          <a href="https://www.arcesium.com/">Arcesium</a>: I worked as a
-          software engineer at Arcesium in New York City. I helped manage
-          several thousand Linux servers and provide 1,000+ engineers with
-          compute, networking, access control, CI/CD, observability, and cost
-          accounting. I interned on the Corporate Technology team prior to my
-          full-time work.
-        </li>
-        <li class="mb-4">
-          A few other internships and personal projects, including winning the
-          intern Innovation Challenge at
-          <a href="https://www.polaris.com/">Polaris</a> and an ill-fated
-          attempt at
-          <a href="/blog/posts/framebuffer/">FPGA video processing</a>.
-        </li>
-        <li class="mb-4">
-          <a href="https://www.team1540.org/">FRC Team 1540</a>: In high school,
-          I was a very involved student on FIRST&reg; Robotics Competition
-          Team&nbsp;1540, the Flaming Chickens. We built 150-pound industrial
-          robots from the ground up in about six weeks. I wrote significant
-          chunks of the control code for
-          <a href="https://www.thebluealliance.com/team/1540/2018">three</a>
-          <a href="https://www.thebluealliance.com/team/1540/2019"
-            >competition</a
-          >
-          <a href="https://www.thebluealliance.com/team/1540/2020">robots</a>,
-          two of which won software awards.
-        </li>
-      </ul>
-      <p class="mb-4">
-        In my spare time, I enjoy reading interesting sci-fi (recent recs:
-        <em>A Memory Called Empire</em> and the <em>Terra Ignota</em> series),
-        EDM, and walking around. If you're in or visiting SF and you'd like to
-        chat about computers, philosophy, or anything else,
-        <a href="https://x.com/zackR154/">message me on X</a> and let's grab
-        coffee.
-      </p>
-      <footer class="text-sm text-gray-600 mt-8">
-        <p>
-          &copy; <span id="copy-year">2026</span> Zack Robinson. Set in
-          <a href="https://overpassfont.org/">Overpass</a>.
-          View the source code on
-          <a href="https://github.com/RobinsonZ/robinsonz.github.io">GitHub</a>.
-        </p>
-      </footer>
-    </main>
-    <script type="module" src="./script.js"></script>
+  <body
+    class="font-overpass font-[350] bg-bg text-fg leading-relaxed transition-colors duration-300"
+  >
+    <div id="root"></div>
+    <script type="module" src="./main.jsx"></script>
   </body>
 </html>
