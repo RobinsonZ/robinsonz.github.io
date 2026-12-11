@@ -163,8 +163,7 @@ function Painting({ src, alt, width, height }) {
 }
 
 // Books, albums, essays, sites, anything. Newest first.
-//   title: the work's name (italicized). If href is given, the name and the
-//          picture both link there.
+//   title: the work's name (italicized; links to href if given)
 //   by:    author, artist, etc.
 //   kind:  short gray tag, e.g. "novel", "album", "essay"
 //   media: optional image or anything rich, shown to the right: <Cover />,
@@ -221,7 +220,6 @@ const collectionItems = [
     title: "I Saw the Figure 5 in Gold",
     by: "Charles Demuth",
     kind: "painting",
-    href: "https://www.metmuseum.org/art/collection/search/488315",
     media: (
       <Painting
         src="/covers/i-saw-the-figure-5-in-gold.jpg"
@@ -306,17 +304,7 @@ function CollectionItem({ title, by, kind, href, media }) {
         {kind && <p className="text-sm text-muted">{kind}</p>}
       </div>
       {/* Media sits on the right, against the page edge. */}
-      {media && (
-        <div className="flex shrink-0 justify-end">
-          {href ? (
-            <a href={href} className="block no-underline">
-              {media}
-            </a>
-          ) : (
-            media
-          )}
-        </div>
-      )}
+      {media && <div className="flex shrink-0 justify-end">{media}</div>}
     </li>
   );
 }
