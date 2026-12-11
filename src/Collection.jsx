@@ -59,9 +59,12 @@ function useTilt(getImages) {
 //   frameClassName: layout of the wrapper (margins, stacking)
 //   imgRef:         pass to drive the tilt from outside (see Covers) instead
 //                   of from the pointer over this image alone
+//   width, height:  the image's pixel size, so its box is known before it loads
 function TiltImage({
   src,
   alt,
+  width,
+  height,
   className = "",
   frameClassName = "",
   frameStyle,
@@ -80,6 +83,8 @@ function TiltImage({
         ref={imgRef ?? own}
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
         className={`block ${className} transition-[transform,box-shadow] duration-700 ${EASE_OUT} group-hover:duration-200`}
         style={{
@@ -144,13 +149,27 @@ function Sleeve({ src, alt }) {
   return <TiltImage src={src} alt={alt} className="size-24 object-cover" />;
 }
 
+// A painting, shown whole at the width of an album sleeve.
+function Painting({ src, alt, width, height }) {
+  return (
+    <TiltImage
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      className="w-24 h-auto"
+    />
+  );
+}
+
 // Books, albums, essays, sites, anything. Newest first.
-//   title: the work's name (italicized; links to href if given)
+//   title: the work's name (italicized). If href is given, the name and the
+//          picture both link there.
 //   by:    author, artist, etc.
 //   kind:  short gray tag, e.g. "novel", "album", "essay"
 //   media: optional image or anything rich, shown to the right: <Cover />,
 //          <Covers /> for a series, <Sleeve /> for an album, <Thumb /> for
-//          a wide image, or any JSX
+//          a wide image, <Painting /> for a painting, or any JSX
 const collectionItems = [
 
   {
@@ -199,10 +218,18 @@ const collectionItems = [
     media: <Cover src="/covers/red-plenty.jpg" alt="Cover of Red Plenty" />,
   },
   {
-    title: "Isles",
-    by: "Bicep",
-    kind: "album",
-    media: <Sleeve src="/covers/isles.jpg" alt="Cover of Isles" />,
+    title: "I Saw the Figure 5 in Gold",
+    by: "Charles Demuth",
+    kind: "painting",
+    href: "https://www.metmuseum.org/art/collection/search/488315",
+    media: (
+      <Painting
+        src="/covers/i-saw-the-figure-5-in-gold.jpg"
+        alt="I Saw the Figure 5 in Gold by Charles Demuth"
+        width={384}
+        height={464}
+      />
+    ),
   },
   {
     title: "Teixcalaan",
@@ -279,7 +306,17 @@ function CollectionItem({ title, by, kind, href, media }) {
         {kind && <p className="text-sm text-muted">{kind}</p>}
       </div>
       {/* Media sits on the right, against the page edge. */}
-      {media && <div className="flex shrink-0 justify-end">{media}</div>}
+      {media && (
+        <div className="flex shrink-0 justify-end">
+          {href ? (
+            <a href={href} className="block no-underline">
+              {media}
+            </a>
+          ) : (
+            media
+          )}
+        </div>
+      )}
     </li>
   );
 }
